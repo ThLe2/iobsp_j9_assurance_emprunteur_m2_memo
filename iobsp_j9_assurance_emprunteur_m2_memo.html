@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les risques couverts et les exclusions</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 9 <span>/</span> Les assurances emprunteurs — Module 2</div><h1>Les risques couverts et les exclusions</h1><p class="sous">Fiche mémo détaillée — ce que les sigles ne disent pas</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="J9_M2_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<div class="carte">
+<div class="enc"><span class="t">LE FIL DU MODULE</span><b>DEUX CONTRATS AFFICHANT LES MÊMES SIGLES PEUVENT INDEMNISER TRÈS DIFFÉREMMENT</b>. Sur un même arrêt de travail de 8 mois avec une mensualité de 1 100 €, trois contrats portant tous la mention « ITT » versent respectivement 5 500 €, 2 200 € et 1 600 €. Les sigles ne suffisent pas. Il faut lire <b>TROIS LIGNES</b> — et elles tiennent en trois phrases.</div>
+</div>
+<h2><span class="num">1 ·</span>Les cinq garanties, par gravité décroissante</h2>
+<div class="carte">
+<table><thead><tr>
+<th>Garantie</th>
+<th>Ce qu&#x27;elle recouvre</th>
+<th>Ce que l&#x27;assureur prend en charge</th>
+</tr></thead><tbody>
+<tr><td><b>DÉCÈS</b></td><td>Le décès de l&#x27;assuré</td><td><b>LE CAPITAL RESTANT DÛ</b>, à hauteur de la quotité (module 1)</td></tr>
+<tr><td>PTIA</td><td>Perte totale et irréversible d&#x27;autonomie : l&#x27;assuré ne peut plus exercer aucune activité <b>ET A BESOIN DE L&#x27;ASSISTANCE D&#x27;UNE TIERCE PERSONNE</b> pour les actes ordinaires de la vie</td><td><b>LE CAPITAL RESTANT DÛ</b></td></tr>
+<tr><td>IPT</td><td>Invalidité permanente totale : taux d&#x27;au moins 66 % — seuil commun des contrats nouveaux depuis l&#x27;avis du CCSF du 26 mai 2026. Plus d&#x27;activité professionnelle possible, <b>MAIS SANS</b> assistance d&#x27;un tiers</td><td><b>LE CAPITAL RESTANT DÛ</b></td></tr>
+<tr><td>IPP</td><td>Invalidité permanente partielle : taux d&#x27;au moins 33 % et inférieur à 66 % (même avis). L&#x27;assuré peut encore travailler avec des limitations</td><td><b>LES MENSUALITÉS</b>, proportionnellement au taux retenu</td></tr>
+<tr><td>ITT</td><td>Incapacité temporaire totale de travail. La garantie la plus souvent sollicitée — et celle qui varie le plus</td><td><b>LES MENSUALITÉS</b> pendant l&#x27;arrêt</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">LA PREMIÈRE LIGNE DE LECTURE D&#x27;UN CONTRAT</span><b>LES TROIS PREMIÈRES GARANTIES REMBOURSENT LE CAPITAL RESTANT DÛ</b>. <b>LES DEUX DERNIÈRES PRENNENT EN CHARGE LES MENSUALITÉS</b>. Ce n&#x27;est pas la même chose.</div>
+<div class="enc"><span class="t">LA DISTINCTION À RETENIR</span><b>LA PTIA SUPPOSE L&#x27;ASSISTANCE D&#x27;UNE TIERCE PERSONNE</b>. <b>L&#x27;IPT NON</b>. La PTIA est donc plus sévère.</div>
+<div class="enc ci"><span class="t">UN POINT PRATIQUE SUR L&#x27;IPP</span>Elle est <b>SOUVENT OPTIONNELLE</b> et fréquemment écartée des contrats de base — ce qui permet d&#x27;afficher un taux d&#x27;assurance plus bas. Pour un client exerçant un métier physique, c&#x27;est une omission qui peut coûter cher.</div>
+</div>
+<h2><span class="num">2 ·</span>Les trois lignes à lire derrière le sigle</h2>
+<div class="carte">
+<div class="tri">
+<div><div class="h">① <b>LA DÉFINITION</b></div>L&#x27;incapacité s&#x27;apprécie-t-elle au regard de <b>SA PROFESSION</b> (favorable) ou de <b>TOUTE PROFESSION</b> (restrictif) ?</div>
+<div><div class="h">② <b>LA FRANCHISE</b></div>30, 60, 90, 120 ou 180 jours à compter du sinistre. Plus elle est courte, mieux on est couvert</div>
+<div><div class="h">③ <b>L&#x27;INDEMNISATION</b></div><b>FORFAITAIRE</b> ou <b>INDEMNITAIRE</b> — deux mots qui changent tout</div>
+</div>
+</div>
+<h2><span class="num">3 ·</span>Première ligne — la définition</h2>
+<div class="carte">
+<div class="enc"><span class="t">L&#x27;EXEMPLE QUI FAIT COMPRENDRE</span>Un chirurgien perd l&#x27;usage précis d&#x27;une main. Au regard de SA profession : il est totalement incapable de l&#x27;exercer → indemnisé. Au regard de <b>TOUTE</b> profession : il peut encore travailler → NON indemnisé.</div>
+<div class="enc"><span class="t">ET SUR L&#x27;INVALIDITÉ — LE BARÈME</span>Le taux se calcule selon un barème <b>PRÉCISÉ AU CONTRAT</b>, combinant une appréciation fonctionnelle et une appréciation professionnelle. Un barème peut être nettement plus ou moins favorable qu&#x27;un autre : une formulation vague doit alerter.</div>
+<div class="enc ci"><span class="t">CE QUE CHANGE L&#x27;AVIS DU CCSF DU 26 MAI 2026</span>Les assureurs se sont engagés, pour la <b>GARANTIE INVALIDITÉ</b>, à apprécier l&#x27;incapacité professionnelle <b>AU REGARD DE L&#x27;ACTIVITÉ EXERCÉE AU MOMENT DU SINISTRE</b>, et non plus de toute activité ; à retenir des seuils communs de <b>66 %</b> (invalidité totale) et <b>33 %</b> (invalidité partielle), des seuils plus favorables restant possibles ; et à faire figurer dans les conditions générales le barème de référence, le tableau de calcul du taux et un exemple chiffré. Calendrier : affaires nouvelles dès le <b>1er septembre 2026</b>, toute affaire nouvelle à partir du <b>1er juin 2027</b>. C&#x27;est un <b>ENGAGEMENT DE PLACE, PAS UNE LOI</b> : les contrats déjà signés gardent leurs définitions, et l&#x27;ITT n&#x27;est pas visée — la lecture « sa profession / toute profession » reste donc indispensable.</div>
+</div>
+<h2><span class="num">4 ·</span>Deuxième ligne — la franchise, à ne pas confondre avec la carence</h2>
+<div class="carte">
+<div class="duo">
+<div><div class="h"><b>LA FRANCHISE</b></div>Elle court à compter du <b>SINISTRE</b> Souvent 90 jours · variantes à 30, 60, 120 ou 180 Pendant ce délai, l&#x27;assureur n&#x27;indemnise pas</div>
+<div><div class="h"><b>LE DÉLAI DE CARENCE</b></div>Il court à compter de la <b>PRISE D&#x27;EFFET DU CONTRAT</b> Pendant ce délai, la garantie ne joue pas encore Quelle que soit la date du sinistre</div>
+</div>
+<div class="enc ci"><span class="t">COMMENT LES RETENIR</span><b>LA CARENCE PART DU CONTRAT</b>. <b>LA FRANCHISE PART DU SINISTRE</b>. Ce sont deux délais différents — et ils peuvent se cumuler.</div>
+</div>
+<h2><span class="num">5 ·</span>Troisième ligne — forfaitaire ou indemnitaire</h2>
+<div class="carte">
+<table><thead><tr>
+<th><b>FORFAITAIRE</b> — plus protecteur</th>
+<th><b>INDEMNITAIRE</b></th>
+</tr></thead><tbody>
+<tr><td>L&#x27;assureur verse <b>LA MENSUALITÉ PRÉVUE</b> au contrat</td><td>L&#x27;assureur ne verse que <b>LA DIFFÉRENCE</b> entre le revenu habituel et ce qui</td></tr>
+<tr><td>Quel que soit ce que l&#x27;assuré perçoit par ailleurs</td><td>est perçu pendant l&#x27;arrêt Si l&#x27;assuré est bien couvert par ailleurs, il peut ne presque rien recevoir</td></tr>
+</tbody></table>
+</div>
+<h2><span class="num">6 ·</span>L&#x27;exemple qui justifie tout le module</h2>
+<div class="carte">
+<p>Arrêt de travail de 240 jours (8 mois) · mensualité du prêt 1 100 € · indemnités perçues par ailleurs dans le cas C : 780 €/mois.</p>
+<table><thead><tr>
+<th>Trois contrats portant TOUS la mention « ITT »</th>
+<th>Jours indemnisés</th>
+<th>Versé</th>
+</tr></thead><tbody>
+<tr><td>Contrat A — franchise 90 j · <b>FORFAITAIRE</b></td><td>150 jours (5 mois)</td><td>5 500 €</td></tr>
+<tr><td>Contrat B — franchise 180 j · forfaitaire</td><td>60 jours (2 mois)</td><td>2 200 €</td></tr>
+<tr><td>Contrat C — franchise 90 j · <b>INDEMNITAIRE</b></td><td>150 jours (5 mois)</td><td>1 600 €</td></tr>
+<tr><td><b>ÉCART ENTRE LE MEILLEUR ET LE MOINS BON</b></td><td></td><td>3 900 €</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">CE QUE L&#x27;EXEMPLE DÉMONTRE</span>La seule durée de franchise explique 3 300 € d&#x27;écart entre A et B. Les seuls mots « forfaitaire » ou « indemnitaire » expliquent 3 900 € d&#x27;écart entre A et C. Deux mots dans un contrat que presque personne ne lit.</div>
+</div>
+<h2><span class="num">7 ·</span>Les exclusions — et les deux qui comptent</h2>
+<div class="carte">
+<p>Tous les contrats comportent des exclusions : certaines activités sportives, certaines professions, les faits volontaires. Cela n&#x27;a rien d&#x27;anormal. Mais deux exclusions méritent une attention particulière.</p>
+<table><thead><tr>
+<th>Exclusion</th>
+<th>Pourquoi elle est pénalisante</th>
+</tr></thead><tbody>
+<tr><td><b>LES AFFECTIONS DORSALES</b> lombalgies, dorsalgies</td><td>Fréquemment exclues, ou couvertes seulement en cas d&#x27;hospitalisation d&#x27;une certaine durée</td></tr>
+<tr><td><b>LES AFFECTIONS PSYCHIQUES</b> épuisement professionnel, dépression</td><td>Même traitement : exclusion ou conditions restrictives</td></tr>
+</tbody></table>
+<div class="enc ci"><span class="t">LE POINT À COMPRENDRE</span>Ces deux catégories représentent une part très importante des arrêts de travail de longue durée en France. Autrement dit : les contrats excluent volontiers ce qui a le plus de chances de se produire. Ce n&#x27;est pas de la malveillance — c&#x27;est de la technique assurantielle. Mais cela change complètement la valeur d&#x27;un contrat pour un client exerçant un métier physique ou soumis à une forte charge mentale.</div>
+<div class="enc"><span class="t">LE RACHAT D&#x27;EXCLUSION</span>Moyennant une surprime, l&#x27;assureur accepte de couvrir ces risques. Vérifiez ce que le rachat couvre exactement : supprime-t-il l&#x27;exclusion, ou la <b>PLAFONNE-T-IL</b> en durée ?</div>
+</div>
+<h2><span class="num">8 ·</span>Ce que les prêteurs exigent, et la perte d&#x27;emploi</h2>
+<div class="carte">
+<table><thead><tr>
+<th>Selon le projet</th>
+<th>Garanties généralement exigées</th>
+</tr></thead><tbody>
+<tr><td>Résidence principale</td><td>Décès + PTIA + ITT + IPT, parfois IPP</td></tr>
+<tr><td>Investissement locatif</td><td>Décès + PTIA suffisent souvent — les loyers continuent de couvrir les mensualités en cas d&#x27;incapacité de travail</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">LA GARANTIE PERTE D&#x27;EMPLOI — FACULTATIVE ET MAL COMPRISE</span>Elle ne couvre généralement <b>QUE LE LICENCIEMENT</b>. NI la démission · NI la rupture conventionnelle · NI la fin d&#x27;un CDD. Un client qui la souscrit en pensant être couvert « s&#x27;il perd son travail » doit être détrompé.</div>
+<div class="enc"><span class="t">À RETENIR</span>• Cinq garanties : décès · PTIA · IPT · IPP · ITT. • Décès, PTIA et IPT remboursent le capital restant dû · IPP et ITT prennent en charge les mensualités. • PTIA = assistance d&#x27;une tierce personne. IPT = non. • IPT ≥ 66 % · IPP de 33 % à 66 %, proportionnelle — seuils communs des contrats nouveaux depuis l&#x27;avis du CCSF du 26 mai 2026, engagement de place et non règle légale. • Franchise = à compter du sinistre · carence = à compter du contrat. • Forfaitaire = la mensualité prévue · indemnitaire = la seule différence. Le forfaitaire est plus protecteur. • Les deux exclusions qui comptent : affections dorsales et psychiques. • Perte d&#x27;emploi : généralement le seul licenciement.</div>
+<p>Sources vérifiées le 10 décembre 2026. Avis du Comité consultatif du secteur financier du 26 mai 2026 sur les contrats d&#x27;assurance emprunteur des crédits immobiliers, point 1.3 (invalidité appréciée au regard de l&#x27;activité exercée au moment du sinistre, seuils de 66 % et 33 %, barème et exemple de calcul dans les conditions générales ; affaires nouvelles dès le 1er septembre 2026, généralisation au 1er juin 2027) — engagement de place, sans valeur de loi. Définitions des cinq garanties, franchise et délai de carence, modes d&#x27;indemnisation forfaitaire et indemnitaire, exclusions dorsales et psychiques, rachat d&#x27;exclusion, garanties exigées selon le projet et périmètre de la garantie perte d&#x27;emploi : conditions générales des contrats et sources professionnelles concordantes ; le même avis relève des franchises souvent de 90 jours, parfois de 120 ou 180 jours. Rappel du module 1 pour la quotité. Arrêté du 18 juillet 2022, annexe A, section A.4. L&#x27;exemple chiffré a été calculé et vérifié en interne. <b>RÉSERVE PRINCIPALE</b> : <b>LA FRANCHISE DE 90 JOURS ET LA DÉFINITION DE L&#x27;ITT RELÈVENT DE CHAQUE CONTRAT</b>, <b>NON D&#x27;UN TEXTE</b> ; les seuils de 66 % et 33 % sont devenus des seuils communs pour les contrats nouveaux, mais les contrats signés avant l&#x27;avis gardent leurs définitions. C&#x27;est précisément ce qui fonde ce module : ne jamais se fier au sigle seul. Autres réserves : les proportions d&#x27;arrêts de travail liés aux affections dorsales et psychiques ne sont pas chiffrées ici ; le coût d&#x27;un rachat d&#x27;exclusion varie selon les assureurs ; les garanties exigées selon le projet relèvent de la politique des prêteurs et non d&#x27;un texte.</p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div></body></html>
